@@ -1,25 +1,5 @@
-# Dependencies
 node_modules/
-
-# Next.js build
 .next/
-out/
-
-# Environment variables
 .env
 .env.local
-.env.development
-.env.production
-
-# Logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# Editor
-.vscode/
-node_modules
+.env.*.local

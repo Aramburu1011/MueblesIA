@@ -1,41 +1,31 @@
-// components/Materials.tsx
+"use client";
+
+import Image from "next/image";
+import { WOOD_INVENTORY } from "@/lib/catalog/woods";
+
 export default function Materials() {
-  const items = [
-    { title: "Madera clara", img: "/Madera_clara.jpg" },
-    { title: "Madera miel",  img: "/Madera_miel.jpg" },
-    { title: "Nogal oscuro", img: "/Nogal_oscuro.jpg" },
-    { title: "Roble claro",  img: "/roble_claro.jpg" }, // este va en minúsculas si el archivo es así
-  ];
-
   return (
-    <section className="bg-base-light">
-      <div className="container-page py-14">
-        <h2 className="text-3xl font-serif text-brand-800 text-center mb-8">
-          Materiales y acabados
-        </h2>
+    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+      {WOOD_INVENTORY.map((w) => (
+        <article
+          key={w.id}
+          className="group rounded-2xl border border-black/10 bg-white p-3 shadow-sm transition hover:shadow-md"
+        >
+          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-black/5">
+            <Image
+              src={w.swatchImage}
+              alt={w.name}
+              fill
+              className="object-cover transition group-hover:scale-[1.02]"
+              sizes="(max-width: 1024px) 33vw, 16vw"
+            />
+          </div>
 
-        <div className="grid gap-6 md:grid-cols-4">
-          {items.map((it) => (
-            <div
-              key={it.title}
-              className="bg-white rounded-2xl border overflow-hidden shadow-sm hover:shadow-md transition"
-            >
-              <div className="w-full h-40">
-                <img
-                  src={it.img}
-                  alt={it.title}
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-              <div className="p-4 text-center">
-                <div className="font-medium text-brand-800">{it.title}</div>
-                <div className="text-xs text-gray-500">Acabado natural</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+          <div className="mt-3 text-sm font-medium text-brand-800">
+            {w.name}
+          </div>
+        </article>
+      ))}
+    </div>
   );
 }
