@@ -1,0 +1,9 @@
+# Next.js
+.next/
+node_modules/
+
+# Env & credentials
+.env*
+google-credentials.json
+
+
